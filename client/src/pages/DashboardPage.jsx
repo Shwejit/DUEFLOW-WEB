@@ -46,17 +46,30 @@ function dueLabel(value, isOverdue) {
   return `Due in ${days} day(s)`;
 }
 
+const EMPTY_DASHBOARD = {
+  dueThisWeek: [],
+  unpaidTotal: 0,
+  upcomingReminders: [],
+  nextUpcomingPayment: null,
+  nextReminder: null,
+  monthlyTotals: []
+};
+
+function normalizeDashboardResponse(payload) {
+  return {
+    dueThisWeek: Array.isArray(payload?.dueThisWeek) ? payload.dueThisWeek : [],
+    unpaidTotal: Number(payload?.unpaidTotal || 0),
+    upcomingReminders: Array.isArray(payload?.upcomingReminders) ? payload.upcomingReminders : [],
+    nextUpcomingPayment: payload?.nextUpcomingPayment || null,
+    nextReminder: payload?.nextReminder || null,
+    monthlyTotals: Array.isArray(payload?.monthlyTotals) ? payload.monthlyTotals : []
+  };
+}
+
 export default function DashboardPage() {
   const currency = useCurrency();
   const [loading, setLoading] = useState(true);
-  const [data, setData] = useState({
-    dueThisWeek: [],
-    unpaidTotal: 0,
-    upcomingReminders: [],
-    nextUpcomingPayment: null,
-    nextReminder: null,
-    monthlyTotals: []
-  });
+  const [data, setData] = useState(EMPTY_DASHBOARD);
 
   useEffect(() => {
     let mounted = true;
@@ -64,7 +77,9 @@ export default function DashboardPage() {
       setLoading(true);
       try {
         const response = await cachedGet("/dashboard", {}, 15000);
-        if (mounted) setData(response);
+        if (mounted) setData(normalizeDashboardResponse(response));
+      } catch (_err) {
+        if (mounted) setData(EMPTY_DASHBOARD);
       } finally {
         if (mounted) setLoading(false);
       }
@@ -74,7 +89,7 @@ export default function DashboardPage() {
     };
   }, []);
 
-  const monthlyMap = Object.fromEntries(data.monthlyTotals.map((x) => [x.month, Number(x.total)]));
+  const monthlyMap = Object.fromEntries((data.monthlyTotals || []).map((x) => [x.month, Number(x.total)]));
   const monthSeries = Array.from({ length: 6 }, (_v, idx) => {
     const d = new Date();
     d.setMonth(d.getMonth() + idx);
