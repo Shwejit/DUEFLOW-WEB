@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  color: #1f2937;
+  background: radial-gradient(circle at top left, #d1fae5 0%, #f8fafc 45%, #e2e8f0 100%);
+  min-height: 100vh;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(6px);
+}
+
+html[data-theme="dark"] body {
+  color: #e5e7eb;
+  background: radial-gradient(circle at top left, #0b3d3a 0%, #0f172a 48%, #020617 100%);
+}
+
+html[data-theme="dark"] .glass {
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(51, 65, 85, 0.45);
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45);
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: #0f172a;
+  color: #e5e7eb;
+  border-color: #334155;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #b8c4d6;
+}
+
+/* Normalize white utility surfaces in dark mode */
+html[data-theme="dark"] .bg-white {
+  background-color: #0f172a !important;
+}
+
+html[data-theme="dark"] .bg-slate-50,
+html[data-theme="dark"] .bg-slate-100 {
+  background-color: #111827 !important;
+}
+
+/* Improve readability for common text utility classes */
+html[data-theme="dark"] .text-slate-500 {
+  color: #bac7d9 !important;
+}
+
+html[data-theme="dark"] .text-slate-600,
+html[data-theme="dark"] .text-slate-700 {
+  color: #d6deea !important;
+}
+
+html[data-theme="dark"] .text-slate-800 {
+  color: #edf2fb !important;
+}
+
+/* Keep borders subtle and consistent */
+html[data-theme="dark"] .border-slate-100,
+html[data-theme="dark"] .border-slate-200,
+html[data-theme="dark"] .border-slate-300 {
+  border-color: #334155 !important;
+}
+
+/* Better neutral button tones in dark mode */
+html[data-theme="dark"] .bg-red-600 {
+  background-color: #dc2626 !important;
+}
+
+html[data-theme="dark"] .bg-slate-700 {
+  background-color: #334155 !important;
+}
+
+html[data-theme="dark"] .bg-slate-800 {
+  background-color: #1e293b !important;
+}
+
+html[data-theme="dark"] .hover\:bg-slate-50:hover,
+html[data-theme="dark"] .hover\:bg-slate-100:hover {
+  background-color: #1e293b !important;
+}

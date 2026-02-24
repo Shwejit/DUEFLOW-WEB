@@ -1,0 +1,11 @@
+const express = require("express");
+const { listSubscriptions, createSubscription, updateSubscription, deleteSubscription, paySubscription } = require("../controllers/subscriptionController");
+const { authMiddleware } = require("../middlewares/authMiddleware");
+const router = express.Router();
+router.use(authMiddleware);
+router.get("/", listSubscriptions);
+router.post("/", createSubscription);
+router.put("/:id", updateSubscription);
+router.delete("/:id", deleteSubscription);
+router.patch("/:id/pay", paySubscription);
+module.exports = router;

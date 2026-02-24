@@ -1,0 +1,12 @@
+const express = require("express");
+const { listBills, createBill, updateBill, deleteBill, markBillPaid, markBillUnpaid } = require("../controllers/billController");
+const { authMiddleware } = require("../middlewares/authMiddleware");
+const router = express.Router();
+router.use(authMiddleware);
+router.get("/", listBills);
+router.post("/", createBill);
+router.put("/:id", updateBill);
+router.delete("/:id", deleteBill);
+router.patch("/:id/pay", markBillPaid);
+router.patch("/:id/unpay", markBillUnpaid);
+module.exports = router;
