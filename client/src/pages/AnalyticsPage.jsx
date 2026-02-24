@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Bar, Doughnut } from "react-chartjs-2";
-import { Chart as ChartJS, CategoryScale, LinearScale, ArcElement, BarElement, LineElement, PointElement, Title, Tooltip, Legend } from "chart.js";
+import { Chart as ChartJS, registerables } from "chart.js";
 import { cachedGet } from "../api/client";
 import { formatMoney, useCurrency } from "../utils/currency";
 
-ChartJS.register(CategoryScale, LinearScale, ArcElement, BarElement, LineElement, PointElement, Title, Tooltip, Legend);
+ChartJS.register(...registerables);
 
 export default function AnalyticsPage() {
   const currency = useCurrency();
